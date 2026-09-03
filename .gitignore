@@ -1,0 +1,33 @@
+# --- Nested standalone git repos (live at their own GitHub remotes; never
+# commit them here — git would store them as broken submodule pointers) ---
+model-validation-framework/
+quant-research-lab/
+
+# --- Machine-local Claude Code settings (absolute paths, local permissions) ---
+.claude/
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# --- Build output ---
+build/
+dist/
+
+# --- OS junk ---
+.DS_Store
+
+# --- Env files ---
+.env
+.env.*

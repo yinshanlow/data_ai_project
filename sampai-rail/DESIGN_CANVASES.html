@@ -1,0 +1,529 @@
+<title>LetMeMove Design Canvases</title>
+<style>
+  /* Tokens taken from the project's own design system (THEME.md,
+     design-tokens.css). Light is the base; dark is defined for both the
+     un-stamped prefers-color-scheme case and the explicit toggle. */
+  :root {
+    --paper: #FFFFFF;
+    --raised: #FFFFFF;
+    --sunk: #F5F5F5;
+    --ink: #18181B;
+    --ink-2: #52525B;
+    --ink-3: #71717A;
+    --rule: #E4E4E7;
+    --rule-soft: #F1F1F2;
+    --accent: #1D4ED8;
+    --accent-ink: #1E40AF;
+    --accent-tint: rgba(29, 78, 216, .08);
+    --ok: #047857;
+    --bad: #B91C1C;
+    --core: #18181B;
+    --core-ink: #FFFFFF;
+
+    --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --font-editorial: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --font-data: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #09090B;
+      --raised: #18181B;
+      --sunk: #1C1C20;
+      --ink: #FAFAFA;
+      --ink-2: #D4D4D8;
+      --ink-3: #A1A1AA;
+      --rule: #27272A;
+      --rule-soft: rgba(250, 250, 250, .07);
+      --accent: #60A5FA;
+      --accent-ink: #93C5FD;
+      --accent-tint: rgba(96, 165, 250, .12);
+      --ok: #34D399;
+      --bad: #F87171;
+      --core: #FAFAFA;
+      --core-ink: #09090B;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #09090B;
+    --raised: #18181B;
+    --sunk: #1C1C20;
+    --ink: #FAFAFA;
+    --ink-2: #D4D4D8;
+    --ink-3: #A1A1AA;
+    --rule: #27272A;
+    --rule-soft: rgba(250, 250, 250, .07);
+    --accent: #60A5FA;
+    --accent-ink: #93C5FD;
+    --accent-tint: rgba(96, 165, 250, .12);
+    --ok: #34D399;
+    --bad: #F87171;
+    --core: #FAFAFA;
+    --core-ink: #09090B;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.55;
+    text-wrap: pretty;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 20px 96px; }
+
+  /* ---------- masthead ---------- */
+  .mast { border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 34px; }
+  .mast__eyebrow {
+    font-family: var(--font-data); font-size: 11px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px;
+  }
+  .mast h1 {
+    font-family: var(--font-editorial); font-weight: 400; font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.08; margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em;
+  }
+  .mast p { margin: 0; max-width: 66ch; color: var(--ink-2); font-size: 15px; }
+
+  section { margin-top: 54px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .sec-head h2 {
+    font-family: var(--font-editorial); font-weight: 400; font-size: clamp(22px, 3vw, 30px);
+    margin: 0; letter-spacing: -.01em;
+  }
+  .sec-head .tag {
+    font-family: var(--font-data); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-3); border: 1px solid var(--rule); border-radius: 2px; padding: 2px 7px;
+  }
+  .sec-intro { margin: 0 0 22px; max-width: 68ch; color: var(--ink-2); font-size: 14.5px; }
+
+  /* ---------- empathy map ---------- */
+  .persona {
+    display: grid; grid-template-columns: 1fr; gap: 14px;
+    border: 1px solid var(--rule); border-left: 4px solid var(--accent);
+    border-radius: 4px; padding: 16px 18px; background: var(--raised); margin-bottom: 18px;
+  }
+  @media (min-width: 720px) { .persona { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+  .persona h3 { margin: 0 0 4px; font-size: 19px; letter-spacing: -.01em; }
+  .persona p { margin: 0; color: var(--ink-2); font-size: 14px; }
+  .persona dl {
+    margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px;
+    font-size: 13px; align-content: start;
+  }
+  .persona dt {
+    font-family: var(--font-data); font-size: 10.5px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-3); align-self: center;
+  }
+  .persona dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+  .quads { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 720px) { .quads { grid-template-columns: 1fr 1fr; } }
+  .quad {
+    border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px 16px;
+    background: var(--raised);
+  }
+  .quad__label {
+    font-family: var(--font-data); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--ink-3); margin: 0 0 2px; display: flex; justify-content: space-between; gap: 10px;
+  }
+  .quad__hint { color: var(--ink-3); text-transform: none; letter-spacing: 0; font-family: var(--font-ui); }
+  .quad ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .quad li { font-size: 14px; padding-left: 14px; position: relative; color: var(--ink); }
+  .quad li::before {
+    content: ""; position: absolute; left: 0; top: .62em;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3);
+  }
+  /* Spoken words are set in the editorial face, so speech looks like speech. */
+  .quad--says li { font-family: var(--font-editorial); font-size: 15.5px; line-height: 1.4; }
+  .quad--says li::before { background: var(--accent); }
+  .quad--says .lang {
+    font-family: var(--font-data); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-3); margin-left: 6px; white-space: nowrap;
+  }
+
+  .pg { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  @media (min-width: 720px) { .pg { grid-template-columns: 1fr 1fr; } }
+  .pg__col { border: 1px solid var(--rule); border-radius: 4px; background: var(--raised); padding: 14px 16px 16px; }
+  .pg__col--pain { border-top: 3px solid var(--bad); }
+  .pg__col--gain { border-top: 3px solid var(--ok); }
+  .pg__col ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+  .pg__col li { font-size: 14px; }
+  .fig {
+    font-family: var(--font-data); font-variant-numeric: tabular-nums;
+    font-size: 13px; color: var(--ink); background: var(--sunk);
+    border: 1px solid var(--rule-soft); border-radius: 2px; padding: 0 4px;
+  }
+  .src { display: block; font-family: var(--font-data); font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
+
+  /* ---------- lotus blossom ---------- */
+  .lotus-scroll { overflow-x: auto; padding-bottom: 6px; }
+  .lotus {
+    display: grid; grid-template-columns: 1fr; gap: 16px;
+  }
+  @media (min-width: 900px) {
+    .lotus { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; min-width: 900px; }
+  }
+  .block {
+    border: 1px solid var(--rule); border-radius: 4px; background: var(--raised);
+    display: grid; grid-template-columns: 1fr; gap: 0;
+  }
+  @media (min-width: 900px) {
+    .block { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+  }
+  .cell {
+    padding: 9px 10px; font-size: 12px; line-height: 1.4; color: var(--ink-2);
+    border-top: 1px solid var(--rule-soft);
+  }
+  @media (min-width: 900px) {
+    .cell { border-top: 1px solid var(--rule-soft); border-right: 1px solid var(--rule-soft); min-height: 74px; }
+    .cell:nth-child(3n) { border-right: 0; }
+    .cell:nth-child(-n+3) { border-top: 0; }
+  }
+  .cell--core {
+    background: var(--sunk); color: var(--ink); font-weight: 600; font-size: 12.5px;
+    border-left: 3px solid var(--petal, var(--accent));
+    display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  }
+  @media (max-width: 899px) { .cell--core { order: -1; border-top: 0; } }
+  .cell--core .n {
+    font-family: var(--font-data); font-size: 10px; letter-spacing: .14em;
+    color: var(--petal, var(--accent-ink)); text-transform: uppercase;
+  }
+  /* The master grid at the centre of the lotus */
+  .block--master { border-color: var(--ink); border-width: 2px; }
+  .block--master .cell { color: var(--ink); font-size: 12px; }
+  .block--master .cell--seed {
+    background: var(--core); color: var(--core-ink); font-family: var(--font-editorial);
+    font-size: 14px; line-height: 1.25; display: flex; align-items: center; border-left: 0;
+  }
+  .block--master .petal { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+  .swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; background: var(--petal); }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 14px 0 0;
+    font-family: var(--font-data); font-size: 11px; color: var(--ink-3);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* ---------- evidence ---------- */
+  .evidence { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 16px; }
+  .evidence ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .evidence li { font-size: 13px; color: var(--ink-2); }
+  .evidence strong { color: var(--ink); font-weight: 600; }
+  .foot {
+    margin-top: 46px; border-top: 1px solid var(--rule); padding-top: 14px;
+    font-family: var(--font-data); font-size: 11px; color: var(--ink-3); line-height: 1.7;
+  }
+  a { color: var(--accent-ink); }
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <p class="mast__eyebrow">LetMeMove &middot; Klang Valley rail &middot; discovery artefacts</p>
+    <h1>Design canvases: who we build for, and what we decided to build</h1>
+    <p>
+      Two canvases for the LetMeMove project. The empathy map profiles the commuter the product
+      is built for; the lotus blossom expands the single problem statement into the eight themes
+      the application actually implements. Every figure below is drawn from the project&rsquo;s
+      verified evidence base &mdash; none of it is illustrative.
+    </p>
+  </header>
+
+  <!-- ============================ EMPATHY MAP ============================ -->
+  <section>
+    <div class="sec-head">
+      <h2>Empathy map</h2>
+      <span class="tag">Primary user</span>
+    </div>
+    <p class="sec-intro">
+      A composite of the surveyed ridership, not an invented character: 88.2&thinsp;% of Klang
+      Valley rail riders are working adults and 60.6&thinsp;% are aged 25&ndash;34. She rides the
+      Kelana Jaya line &mdash; the busiest trunk line, and the one running at a quarter of its
+      reliability target.
+    </p>
+
+    <div class="persona">
+      <div>
+        <h3>Aisyah, 29 &mdash; executive, Bangsar</h3>
+        <p>
+          Commutes Asia Jaya &rarr; Bangsar on the LRT Kelana Jaya line, five mornings a week,
+          arriving before 9. She chose rail to save money and to be on time. When the train
+          breaks, both promises fail in the same moment.
+        </p>
+      </div>
+      <dl>
+        <dt>Pass</dt><dd>My50 &mdash; RM50 / 30 days</dd>
+        <dt>Line</dt><dd>Kelana Jaya (KJL)</dd>
+        <dt>MKBF</dt><dd>244,607 km &mdash; 24% of target</dd>
+        <dt>Alternative</dt><dd>Grab, RM18 for 10&thinsp;km / 30&thinsp;min</dd>
+        <dt>Window</dt><dd>07:45 &ndash; 08:15</dd>
+      </dl>
+    </div>
+
+    <div class="quads">
+      <div class="quad quad--says">
+        <p class="quad__label">Says <span class="quad__hint">on the platform</span></p>
+        <ul>
+          <li>&ldquo;Tren tak gerak lagi ni, dah nak pukul 8.&rdquo;<span class="lang">BM</span></li>
+          <li>&ldquo;Two trains passed, both full sardine, cannot board.&rdquo;<span class="lang">EN</span></li>
+          <li>&ldquo;Been here half an hour. Grab quote RM34, insane.&rdquo;<span class="lang">EN</span></li>
+          <li>&ldquo;Announcement kata technical issue, tapi takde masa.&rdquo;<span class="lang">Manglish</span></li>
+          <li>&ldquo;Same time tomorrow?&rdquo;<span class="lang">after a shared ride</span></li>
+        </ul>
+      </div>
+
+      <div class="quad">
+        <p class="quad__label">Thinks <span class="quad__hint">unspoken</span></p>
+        <ul>
+          <li>Is this my platform only, or has the whole line stopped?</li>
+          <li>If I leave now, can I still make the 9 o&rsquo;clock?</li>
+          <li>I already paid RM50 this month. Now another RM18 on top?</li>
+          <li>Nobody official has said anything, so maybe it will move any second.</li>
+          <li>Is getting into a stranger&rsquo;s car actually safer than standing here?</li>
+        </ul>
+      </div>
+
+      <div class="quad">
+        <p class="quad__label">Does <span class="quad__hint">observed behaviour</span></p>
+        <ul>
+          <li>Refreshes @myrapidkl on X &mdash; the de facto status channel</li>
+          <li>Asks the person standing next to her whether trains are moving</li>
+          <li>Re-checks the Grab fare as it climbs, because it is billed per minute</li>
+          <li>Walks out to the feeder bus stop to see if one is coming</li>
+          <li>Messages the office that she will be late, again</li>
+        </ul>
+      </div>
+
+      <div class="quad">
+        <p class="quad__label">Feels <span class="quad__hint">emotional state</span></p>
+        <ul>
+          <li><strong>Powerless</strong> &mdash; there is no feed to consult, so she cannot decide</li>
+          <li><strong>Resentful</strong> &mdash; she bought reliability, not just a fare</li>
+          <li><strong>Anxious</strong> &mdash; lateness reads as unreliability at work</li>
+          <li><strong>Unsafe</strong> after dark, weighing a shared car against waiting alone</li>
+          <li><strong>Vindicated</strong> when others confirm it is not just her carriage</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pg">
+      <div class="pg__col pg__col--pain">
+        <p class="quad__label">Pains <span class="quad__hint">what blocks her</span></p>
+        <ul>
+          <li>
+            <strong>No live rail data exists to consult.</strong> Buses have realtime feeds; rail
+            has none, and service alerts remain unshipped.
+            <span class="src">data.gov.my &mdash; &ldquo;does not yet have stable realtime feeds&rdquo;</span>
+          </li>
+          <li>
+            <strong>Her experience is not counted.</strong> The official metric counts only trains
+            immobile beyond five minutes: <span class="fig">31</span> disruptions officially in 2025,
+            against <span class="fig">272</span> counted independently over three years.
+          </li>
+          <li>
+            <strong>Delay inflates the escape route.</strong> Grab bills 43&thinsp;sen per minute,
+            so the longer she is stuck, the more the alternative costs.
+          </li>
+          <li>
+            <strong>Going solo is unaffordable.</strong> <span class="fig">RM792</span>/month versus
+            an <span class="fig">RM50</span> pass &mdash; <span class="fig">15.8&times;</span>.
+          </li>
+          <li>
+            <strong>The tools got worse.</strong> The operator app deleted scheduled departure times
+            and is rated <span class="fig">2.6/5</span>; its performance dashboard, labelled
+            &ldquo;updated weekly&rdquo;, has not moved since June 2025.
+          </li>
+          <li>
+            <strong>Safety is the unspoken constraint.</strong> 36% of Malaysian women feel safe
+            walking alone at night, against 79% of men &mdash; the widest gap of 144 countries surveyed.
+          </li>
+        </ul>
+      </div>
+      <div class="pg__col pg__col--gain">
+        <p class="quad__label">Gains <span class="quad__hint">what a win looks like</span></p>
+        <ul>
+          <li><strong>Knowing before she reaches the platform</strong>, from commuters already standing on it.</li>
+          <li><strong>RM4.50 instead of RM18</strong>, by splitting one licensed ride four ways.</li>
+          <li><strong>Riding with people from her own building or campus</strong>, verified by email domain rather than trusted blindly.</li>
+          <li><strong>Evidence that her experience is real</strong> and countable, set beside what the operator publishes.</li>
+          <li><strong>First and last train times back</strong>, so she can plan tomorrow, not just react today.</li>
+          <li><strong>A crew that already exists</strong> before the emergency, so the 8:15 breakdown is a message to people she knows.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ LOTUS BLOSSOM ============================ -->
+  <section>
+    <div class="sec-head">
+      <h2>Lotus blossom</h2>
+      <span class="tag">1 core &middot; 8 themes &middot; 64 ideas</span>
+    </div>
+    <p class="sec-intro">
+      The centre block holds the problem statement and the eight themes it expands into; each
+      surrounding block opens one theme into eight implemented ideas. Petals are coloured by the
+      eight real Klang Valley route colours published in the operator&rsquo;s GTFS feed &mdash;
+      colour identifies a petal, and every petal is also numbered and named, so nothing depends on
+      colour alone.
+    </p>
+
+    <div class="lotus-scroll">
+      <div class="lotus">
+
+        <!-- 1 -->
+        <div class="block" style="--petal:#D50032">
+          <div class="cell cell--core"><span class="n">Theme 1</span>Know before the platform</div>
+          <div class="cell">One question, two huge buttons: is your train delayed right now?</div>
+          <div class="cell">A NO counts as much as a YES &mdash; it is what proves the line is fine.</div>
+          <div class="cell">&ldquo;Could you board?&rdquo; captures crowding no official feed carries.</div>
+          <div class="cell">Reports cluster by station position &times; time, using real line topology.</div>
+          <div class="cell">Two distinct devices minimum before a status escalates.</div>
+          <div class="cell">Never a status without its evidence on the same row.</div>
+          <div class="cell">A stalled pattern pushes the question out instead of waiting.</div>
+          <div class="cell">The last official word is shown with its age beside it.</div>
+        </div>
+
+        <!-- 2 -->
+        <div class="block" style="--petal:#047940">
+          <div class="cell cell--core"><span class="n">Theme 2</span>Prove the pattern</div>
+          <div class="cell">Our measured count sits beside the two official series that disagree.</div>
+          <div class="cell">The five-minute definition is explained, not weaponised.</div>
+          <div class="cell">A live counter ages the operator&rsquo;s &ldquo;weekly&rdquo; dashboard.</div>
+          <div class="cell">MKBF against target, per line, with the busiest line worst.</div>
+          <div class="cell">Weekday versus weekend recomputed from the raw open data.</div>
+          <div class="cell">A stranding score: demand with no alternative rail path.</div>
+          <div class="cell">Verified absences are published as findings.</div>
+          <div class="cell">Every claim carries its source inline.</div>
+        </div>
+
+        <!-- 3 -->
+        <div class="block" style="--petal:#E57200">
+          <div class="cell cell--core"><span class="n">Theme 3</span>Get out of here</div>
+          <div class="cell">Three questions, never four: where, where to, how many.</div>
+          <div class="cell">Search what is already forming before creating anything new.</div>
+          <div class="cell">A ranked list: the model ranks, the commuter decides.</div>
+          <div class="cell">Join inside your group; ask to join outside it.</div>
+          <div class="cell">The seat counter is the loudest thing on the screen.</div>
+          <div class="cell">Cost split updates live: RM18 alone, RM4.50 at four.</div>
+          <div class="cell">Go now, or go at a set time with a countdown.</div>
+          <div class="cell">A named, lit meeting point derived from station coordinates.</div>
+        </div>
+
+        <!-- CENTRE -->
+        <div class="block block--master">
+          <div class="cell petal" style="--petal:#D50032"><span class="swatch"></span>1 &middot; Know before</div>
+          <div class="cell petal" style="--petal:#047940"><span class="swatch"></span>2 &middot; Prove it</div>
+          <div class="cell petal" style="--petal:#E57200"><span class="swatch"></span>3 &middot; Get out</div>
+          <div class="cell petal" style="--petal:#FFCD00"><span class="swatch"></span>8 &middot; Cold start</div>
+          <div class="cell cell--seed">Get to the office on time when the train fails.</div>
+          <div class="cell petal" style="--petal:#84BD00"><span class="swatch"></span>4 &middot; Trust</div>
+          <div class="cell petal" style="--petal:#00A9E0"><span class="swatch"></span>7 &middot; Honesty</div>
+          <div class="cell petal" style="--petal:#115740"><span class="swatch"></span>6 &middot; Habit</div>
+          <div class="cell petal" style="--petal:#006CFF"><span class="swatch"></span>5 &middot; Network</div>
+        </div>
+
+        <!-- 4 -->
+        <div class="block" style="--petal:#84BD00">
+          <div class="cell cell--core"><span class="n">Theme 4</span>Trust a stranger</div>
+          <div class="cell">Rides live inside a group you belong to, not an open marketplace.</div>
+          <div class="cell">Campus and employer groups verify by email domain.</div>
+          <div class="cell">Women-only rooms exist as a room type.</div>
+          <div class="cell">Stated plainly: we verify phone numbers, not gender.</div>
+          <div class="cell">Enforceable gates instead: account age, completed rides, no reports.</div>
+          <div class="cell">Share my trip generates a link for someone she trusts.</div>
+          <div class="cell">Any report dissolves the room for everyone, immediately.</div>
+          <div class="cell">Ratings and completion history are visible before joining.</div>
+        </div>
+
+        <!-- 5 -->
+        <div class="block" style="--petal:#006CFF">
+          <div class="cell cell--core"><span class="n">Theme 5</span>Ride the whole network</div>
+          <div class="cell">One planner across LRT, MRT, Monorail, BRT, buses and feeders.</div>
+          <div class="cell">Live bus positions &mdash; the only official realtime that exists.</div>
+          <div class="cell">Moving or stationary, the indicator the operator app removed.</div>
+          <div class="cell">Timetables and first and last train, restored.</div>
+          <div class="cell">Stations drawn as a route diagram in the line&rsquo;s own colour.</div>
+          <div class="cell">Interchanges inferred and labelled honestly as inferred.</div>
+          <div class="cell">Feeder buses treated as the real alternative, not a footnote.</div>
+          <div class="cell">Fares read Unknown, because no fare table is published.</div>
+        </div>
+
+        <!-- 6 -->
+        <div class="block" style="--petal:#115740">
+          <div class="cell cell--core"><span class="n">Theme 6</span>Make it a habit</div>
+          <div class="cell">A recurring trip saved once, matched ahead of time.</div>
+          <div class="cell">Batch matching optimises for crews that hold all week.</div>
+          <div class="cell">A crew forms by itself after a completed ride.</div>
+          <div class="cell">One tap re-invites the whole crew to a new ride.</div>
+          <div class="cell">Points and a leaderboard scoped per group, so small groups matter.</div>
+          <div class="cell">Moments turn a shared ride into something worth repeating.</div>
+          <div class="cell">Pause a commute for leave without deleting it.</div>
+          <div class="cell">When the line dies, the push goes to the crew that already exists.</div>
+        </div>
+
+        <!-- 7 -->
+        <div class="block" style="--petal:#00A9E0">
+          <div class="cell cell--core"><span class="n">Theme 7</span>Say what we actually know</div>
+          <div class="cell">Four provenance badges on every displayed value.</div>
+          <div class="cell">Badge shape carries the meaning, so greyscale still reads.</div>
+          <div class="cell">Tap any badge for a plain explanation in both languages.</div>
+          <div class="cell">Unknown with its reason, never a dash and never a zero.</div>
+          <div class="cell">Derived figures show their arithmetic on request.</div>
+          <div class="cell">The model is shown beside the dumb baseline it must beat.</div>
+          <div class="cell">Demo data is drawn deliberately weaker, because it is not true.</div>
+          <div class="cell">Community reports are never styled as lesser than official ones.</div>
+        </div>
+
+        <!-- 8 -->
+        <div class="block" style="--petal:#FFCD00">
+          <div class="cell cell--core"><span class="n">Theme 8</span>Survive with no users</div>
+          <div class="cell">The record and evidence layers work with zero reports.</div>
+          <div class="cell">Reporting needs no account, or the first report never happens.</div>
+          <div class="cell">Seed one group, never a whole city.</div>
+          <div class="cell">Events force density: fixed destination, fixed time.</div>
+          <div class="cell">Borrowed mechanics from Flyte, not its unvalidated metrics.</div>
+          <div class="cell">Pigeon died with Google&rsquo;s distribution; pure reporting apps fail.</div>
+          <div class="cell">Survivors harvest a channel that already exists.</div>
+          <div class="cell">The daily habit is the engine; the breakdown is only the surge.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="legend">
+      <span><span class="swatch" style="--petal:#D50032"></span>KJL</span>
+      <span><span class="swatch" style="--petal:#047940"></span>KGL</span>
+      <span><span class="swatch" style="--petal:#E57200"></span>AGL</span>
+      <span><span class="swatch" style="--petal:#84BD00"></span>MRL</span>
+      <span><span class="swatch" style="--petal:#00A9E0"></span>SAL</span>
+      <span><span class="swatch" style="--petal:#115740"></span>BRT</span>
+      <span><span class="swatch" style="--petal:#006CFF"></span>BUS</span>
+      <span><span class="swatch" style="--petal:#FFCD00"></span>PYL</span>
+      <span>&mdash; route colours as published in the Prasarana GTFS feed</span>
+    </p>
+  </section>
+
+  <!-- ============================ EVIDENCE ============================ -->
+  <section class="evidence">
+    <div class="sec-head">
+      <h2>Figures used above</h2>
+      <span class="tag">Verified</span>
+    </div>
+    <ol>
+      <li><strong>88.2% working adults, 60.6% aged 25&ndash;34</strong> &mdash; Klang Valley rider survey, IJRISS 9(5), 17 June 2025, n=170.</li>
+      <li><strong>MKBF 244,607&thinsp;km on Kelana Jaya, 24% of the 1,000,000&thinsp;km target</strong> &mdash; last published per-line figures, April 2025.</li>
+      <li><strong>31 disruptions officially in 2025 versus 272 counted over Nov 2022&ndash;Oct 2025</strong> &mdash; ministerial statement against an independent count of the operator&rsquo;s own posts; the official metric counts only trains immobile beyond five minutes.</li>
+      <li><strong>My50 at RM50 per 30 days; Grab at RM18 for 10&thinsp;km / 30&thinsp;min, billed at 43&thinsp;sen per minute</strong> &mdash; giving RM792 per month against RM50, a factor of 15.8.</li>
+      <li><strong>Operator app rated 2.6/5; performance dashboard labelled &ldquo;updated weekly&rdquo; with no data since 1 June 2025.</strong></li>
+      <li><strong>36% of Malaysian women feel safe walking alone at night against 79% of men</strong> &mdash; the widest gap among 144 countries surveyed, Gallup 2024 data.</li>
+      <li><strong>No GTFS-Realtime feed exists for Klang Valley rail</strong> &mdash; buses carry realtime vehicle positions; rail service alerts remain unshipped.</li>
+    </ol>
+  </section>
+
+  <p class="foot">
+    LetMeMove &mdash; Klang Valley transit status and commuter carpooling.<br />
+    Palette and type roles follow the project&rsquo;s own design system; route colours are operator data and are never altered.<br />
+    Open transport data: data.gov.my, CC BY 4.0.
+  </p>
+</div>

@@ -1,0 +1,133 @@
+/**
+ * Sampai — colour design tokens
+ * Source of truth: THEME.md (research + computed WCAG ratios).
+ * Line colours are OFFICIAL data from the Prasarana GTFS feeds — never alter them.
+ * Chip ink per line deviates from the feed's route_text_color where the feed is
+ * provably wrong (see THEME.md Finding 2).
+ */
+
+:root {
+  /* ── 1. Line colours (OFFICIAL, from GTFS routes.txt) ─────────────────── */
+  --line-kj: #D50032;        /* LRT Kelana Jaya  — ink: white           */
+  --line-kg: #047940;        /* MRT Kajang       — ink: white           */
+  --line-ag: #E57200;        /* LRT Ampang       — ink: var(--ink)      */
+  --line-sp: #76232F;        /* LRT Sri Petaling — ink: white           */
+  --line-py: #FFCD00;        /* MRT Putrajaya    — ink: var(--ink)      */
+  --line-mr: #84BD00;        /* KL Monorail      — ink: var(--ink)      */
+  --line-sa: #00A9E0;        /* LRT Shah Alam    — ink: var(--ink)      */
+  --line-brt: #115740;       /* BRT Sunway (rail feed) — ink: white     */
+  --line-brt-bus: #21618C;   /* BRT Sunway (bus feed)  — ink: white     */
+  --line-bus: #006CFF;       /* Rapid KL buses   — ink: white           */
+  --line-feeder: #006CFF;    /* MRT feeders — same hue, SQUARE marker   */
+
+  /* per-line chip ink (computed, THEME.md §1) */
+  --line-kj-ink: #FFFFFF;
+  --line-kg-ink: #FFFFFF;
+  --line-ag-ink: #18181B;
+  --line-sp-ink: #FFFFFF;
+  --line-py-ink: #18181B;
+  --line-mr-ink: #18181B;
+  --line-sa-ink: #18181B;
+  --line-brt-ink: #FFFFFF;
+  --line-brt-bus-ink: #FFFFFF;
+  --line-bus-ink: #FFFFFF;
+
+  /* ── 2. Neutrals (light) — bg white per design handoff ────────────────── */
+  --bg: #FFFFFF;             /* page background (handoff: pure white) */
+  --surface: #FFFFFF;        /* cards                       */
+  --fill: #F4F4F5;           /* wells, off chips (zinc-100) */
+  --border: #E4E4E7;         /* zinc-200                    */
+  --border-strong: #D4D4D8;  /* zinc-300                    */
+  --ink: #18181B;            /* primary text (17.72:1)      */
+  --ink-2: #52525B;          /* secondary text (zinc-600)   */
+  --ink-3: #71717A;          /* muted text — 4.83:1 floor   */
+  --action: #18181B;         /* primary buttons             */
+  --action-ink: #FFFFFF;
+
+  /* ── 3. Status (line states) — text / bg / border trios ───────────────── */
+  --status-normal-ink: #064E3B;      --status-normal-bg: #D1FAE5;      --status-normal-border: #6EE7B7;
+  --status-reports-ink: #78350F;     --status-reports-bg: #FEF3C7;     --status-reports-border: #FCD34D;
+  --status-confirmed-ink: #7F1D1D;   --status-confirmed-bg: #FEE2E2;   --status-confirmed-border: #FCA5A5;
+  --status-recovering-ink: #0C4A6E;  --status-recovering-bg: #E0F2FE;  --status-recovering-border: #7DD3FC;
+  /* standalone status text on white */
+  --status-normal-text: #047857;     /* 5.48:1 */
+  --status-reports-text: #B45309;    /* 5.02:1 */
+  --status-confirmed-text: #DC2626;  /* 4.83:1 */
+  --status-recovering-text: #0369A1; /* 5.93:1 */
+
+  /* ── 4. Provenance badges ─────────────────────────────────────────────── */
+  --badge-official-ink: #1E40AF;   --badge-official-bg: #EFF6FF;   --badge-official-border: #BFDBFE;
+  --badge-community-ink: #78350F;  --badge-community-bg: #FFFBEB;  --badge-community-border: #FCD34D;
+  --badge-derived-ink: #6B21A8;    --badge-derived-bg: #FAF5FF;    --badge-derived-border: #E9D5FF;
+  --badge-seeded-ink: #52525B;     --badge-seeded-bg: #FAFAFA;     --badge-seeded-border: #A1A1AA; /* dashed */
+
+  /* ── 5. Semantic accents (one meaning per hue) ────────────────────────── */
+  --go: #059669;             /* join / NO-report / departed (emerald-600) */
+  --go-text: #047857;
+  --go-bg: #ECFDF5;          --go-border: #34D399;
+  --danger: #DC2626;         /* YES-report / surge / report-member        */
+  --danger-bg: #FEF2F2;      --danger-border: #F87171;
+  --warn-ink: #78350F;       /* push poll / safety / gates                */
+  --warn-bg: #FFFBEB;        --warn-border: #FBBF24;
+  --women-ink: #581C87;      /* women-only rooms                          */
+  --women-bg: #FAF5FF;       --women-border: #E9D5FF;
+  --info-ink: #0C4A6E;       /* official notices                          */
+  --info-bg: #F0F9FF;        --info-border: #BAE6FD;
+
+  /* ── 5b. Design-handoff additions (status text ≠ button fill) ─────────── */
+  --btn-go: #047857;     --btn-go-ink: #FFFFFF;     /* filled go buttons        */
+  --btn-danger: #B91C1C; --btn-danger-ink: #FFFFFF; /* filled danger buttons    */
+  --emph: #18181B;       --emph-ink: #FFFFFF;       /* emphasis panels (stays dark in dark mode) */
+  --btn-act: #1D4ED8;    --btn-act-ink: #FFFFFF;    /* neutral commits           */
+  --accent: #1D4ED8;                                /* links, active tab, progress */
+
+  /* ── 6. Map ───────────────────────────────────────────────────────────── */
+  --map-moving: #059669;     /* + 2px white ring */
+  --map-stationary: #9CA3AF; /* + 2px white ring */
+  --map-ring: #FFFFFF;
+  --map-rail-opacity: 0.85;
+
+  /* ── 7. Charts (semantic thresholds — always labelled with the number) ── */
+  --chart-good: #10B981;     /* MKBF ≥ 100% of target  */
+  --chart-mid: #F59E0B;      /* 60–99%                 */
+  --chart-bad: #EF4444;      /* < 60%                  */
+  --chart-track: #F4F4F5;
+  --chart-alert-text: #B91C1C; /* stranding > 50% */
+}
+
+/* ── 8. Dark mode (specified in THEME.md §8; all steps ≥7:1 computed) ───── */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'], :root[data-theme='dark'] {
+    --bg: #09090B;
+    --surface: #18181B;
+    --fill: #27272A;
+    --border: #27272A;
+    --border-strong: #3F3F46;
+    --ink: #FAFAFA;
+    --ink-2: #D4D4D8;
+    --ink-3: #A1A1AA;
+    --action: #FAFAFA;
+    --action-ink: #18181B;
+
+    --status-normal-text: #34D399;     /* 10.35:1 */
+    --status-reports-text: #FBBF24;    /* 11.92:1 */
+    --status-confirmed-text: #F87171;  /*  7.19:1 */
+    --status-recovering-text: #38BDF8; /*  9.29:1 */
+
+    --badge-official-ink: #93C5FD;     /* 11.03:1 */
+    --badge-community-ink: #FCD34D;    /* 13.80:1 */
+    --badge-derived-ink: #D8B4FE;      /* 11.25:1 */
+    --badge-seeded-ink: #A1A1AA;       /*  7.76:1 */
+
+    --map-stationary: #6B7280;
+    --map-ring: #18181B;
+
+    /* handoff additions, dark values */
+    --btn-go: #065F46;     --btn-go-ink: #ECFDF5;
+    --btn-danger: #7F1D1D; --btn-danger-ink: #FEE2E2;
+    --emph: #1C1C20;       --emph-ink: #FAFAFA;   /* deliberately stays DARK — no white flash */
+    --btn-act: #1E3A8A;    --btn-act-ink: #DBEAFE;
+    --accent: #60A5FA;
+    /* line colours unchanged — brand data; chip inks from §1 already work */
+  }
+}

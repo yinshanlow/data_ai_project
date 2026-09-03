@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/**
+ * Design tokens — from the design handoff (design_handoff_sampai_ui), which is
+ * the authoritative visual spec. Light theme pinned for now; the dark token
+ * set is specified in THEME.md §8 and the handoff, and lands with a theme
+ * toggle as a follow-up (a partially-converted dark mode is worse than none).
+ */
+:root {
+  --paper: #FFFFFF;
+  --raised: #FFFFFF;
+  --sunk: #F5F5F5;
+  --ink: #18181B;
+  --ink2: #52525B;
+  --ink3: #71717A;
+  --rule: #E4E4E7;
+  --rule2: #F1F1F2;
+  --clay: #1D4ED8;          /* interactive accent */
+  --clay-ink: #1E40AF;
+  --clay-tint: rgba(29, 78, 216, .10);
+  --ok: #047857;
+  --warn: #B45309;
+  --bad: #DC2626;
+  --info: #0369A1;
+  --ok-t: rgba(4, 120, 87, .12);
+  --warn-t: rgba(180, 83, 9, .12);
+  --bad-t: rgba(220, 38, 38, .10);
+  --info-t: rgba(3, 105, 161, .12);
+  --women: #581C87;
+  /* provenance badges */
+  --b-off: #1E40AF;  --b-off-on: #FFFFFF;
+  --b-com: #B45309;  --b-com-b: #FBBF24;  --b-com-t: rgba(251, 191, 36, .16);
+  --b-der: #6B21A8;  --b-der-b: #A855F7;
+  --b-sed: #71717A;
+  /* the three handoff additions */
+  --emph: #18181B;       --emph-ink: #FFFFFF;
+  --btn-act: #1D4ED8;    --btn-act-ink: #FFFFFF;
+  --btn-go: #047857;     --btn-go-ink: #FFFFFF;
+  --btn-danger: #B91C1C; --btn-danger-ink: #FFFFFF;
+
+  /* Alert surfaces: light tints so a warning reads as a warning, not chrome. */
+  --danger-bg: #FEF2F2;
+  --danger-border: #F87171;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FBBF24;
+  --warn-ink: #78350F;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+/* Every number wears Space Grotesk (handoff §Type) — tabular so counters don't shift. */
+.num {
+  font-family: var(--font-num), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+/* Editorial voice: empty-state headlines, honesty lines, "why this match". */
+.editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
+/* Focus: 2px accent ring at 2px offset, never the browser default (handoff). */
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+
+/* The two sanctioned motion moments: seat fill + mutual match. */
+@keyframes seatfill {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
