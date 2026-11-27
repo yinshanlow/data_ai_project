@@ -1,6 +1,6 @@
 # Data & AI Portfolio
 
-**A portfolio monorepo by [Yin Shan Low](https://github.com/yinshanlow)** — six hands-on projects
+**A portfolio monorepo by [Yin Shan Low](https://github.com/yinshanlow)** — seven hands-on projects
 spanning classical data engineering, machine learning, GenAI/LLM applications, quantitative
 finance, and full-stack product prototyping. Every project runs locally, every claim is
 tested, and every number is honest about where it came from.
@@ -19,6 +19,7 @@ tested, and every number is honest about where it came from.
 | 🧭 [**ops-copilot-agent**](ops-copilot-agent/) | Multi-agent orchestrator that routes live questions between the two projects above using real Claude tool-use — one front door, many backends | Python, Claude tool-use API |
 | 📈 [**quant-finance-toolkit**](quant-finance-toolkit/) | Six-part quant library: options pricing (closed-form, trees, MC, PDE), stochastic vol & jumps, fixed income, portfolio risk & VaR, AI-augmented research, and a C++ pricing kernel via pybind11 | Python, NumPy, XGBoost, SHAP, C++ |
 | 🚆 [**sampai-rail**](sampai-rail/) | Klang Valley public-transport app for commuters: group-based carpooling, multimodal journey planner, live bus tracking, community rail status — every number carries a provenance badge | Next.js, TypeScript, GTFS open data |
+| 🏠 [**RuMampu**](https://github.com/yinshanlow/RuMampu) ↗ | **Final-year project (FIT5120, Monash, team of 5).** Housing-affordability app for Malaysians with irregular income: records real monthly income and spending, stress-tests a home purchase, and shows where a price sits against NAPIC sales. I was frontend lead and owned the AI assistant, voice entry, saving-plan game and house-price map epics · [live app](https://rumampu-frontend.vercel.app/) | Expo React Native, TypeScript, Django, PostgreSQL, Groq LLM |
 | 🔬 [**model-validation-framework**](https://github.com/yinshanlow/model-validation-framework) ↗ | Standalone repo: a framework for validating quantitative models against pinned, vendored reference implementations | Python |
 | 🧪 [**quant-research-lab**](https://github.com/yinshanlow/quant-research-lab) ↗ | Standalone repo: falsification-first strategy research — pre-registration, walk-forward validation, block bootstrap, permutation tests. **Verdict: the ML signal was not promoted**, and that honest negative result is the point · [live dashboard](https://yinshanlow-quant-research-lab.streamlit.app) | Python, XGBoost, Streamlit |
 
@@ -29,7 +30,7 @@ tested, and every number is honest about where it came from.
 
 ## 🗺️ How the projects connect
 
-These aren't six isolated demos — they deliberately build on each other:
+These aren't seven isolated demos — they deliberately build on each other:
 
 ```mermaid
 flowchart LR
@@ -42,6 +43,7 @@ flowchart LR
         QFT -.->|models validated by| MVF[model-validation-framework ↗]
     end
     SAM[sampai-rail<br/>full-stack product prototype]
+    RUM[RuMampu ↗<br/>final-year team product]
 ```
 
 - **`ops-copilot-agent`** is an orchestrator over the other two enterprise projects — it
@@ -50,6 +52,9 @@ flowchart LR
 - **`quant-research-lab`** tests whether an ML signal beats a hand-crafted momentum
   baseline *from* `quant-finance-toolkit` — one repo goes broad, the other goes deep,
   cross-linked on purpose.
+- **`RuMampu`** is my final-year team project and the one closest to a shipped product:
+  live on Vercel, three languages, acceptance-tested epic by epic. It lives in a fork of the
+  team repository so every teammate's commits stay credited.
 - **`sampai-rail`** stands alone as a product prototype: real open data (GTFS,
   data.gov.my), real UX decisions, documented in `DECISIONS.md` / `LIMITATIONS.md` /
   `LEGAL.md`.
@@ -95,6 +100,9 @@ employee, or client data appears anywhere in this repository.
 - **Interested in product thinking?** Start with
   [`sampai-rail/README.md`](sampai-rail/README.md) — especially its provenance-badge
   system (`OFFICIAL` / `COMMUNITY` / `DERIVED` / `SEEDED`) for labeling every number in the UI.
+- **Interested in a real team product?** Start with
+  [RuMampu](https://github.com/yinshanlow/RuMampu) — the fork's README opens with my role
+  and the epics I owned.
 - **Interested in research rigor?** Read the
   [quant-research-lab live dashboard](https://yinshanlow-quant-research-lab.streamlit.app) —
   a pre-registered experiment whose honest answer was *no*.
